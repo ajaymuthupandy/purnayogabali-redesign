@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="tile flex flex-col gap-4 bg-olive-deep px-[var(--pad)] py-[clamp(18px,2.6vh,30px)] text-cream lg:gap-6">
         <div className="grid gap-4 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-8">
           <ToTopLink className="flex items-center gap-3 justify-self-start" aria-label="Purna Yoga Bali, back to top">
-            <Image src="/images/brand/logo.avif" alt="" width={56} height={56} className="size-12 lg:size-14" />
+            <Image src="/images/brand/logo.webp" alt="" width={56} height={56} className="size-12 lg:size-14" />
             <span className="text-[20px] leading-none lg:text-[22px]">Purna Yoga Bali</span>
           </ToTopLink>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-[clamp(16px,1.9vw,34px)] gap-y-2 lg:justify-self-center">

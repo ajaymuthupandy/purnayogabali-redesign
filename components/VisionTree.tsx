@@ -37,7 +37,7 @@ export default function VisionTree() {
 
       <div className="relative min-h-[170px] flex-1 [container-type:size]">
         <div className="absolute inset-0 m-auto size-[min(100cqw,100cqh)]">
-          <Image src="/images/brand/logo.avif" alt="" fill sizes="(min-width: 1024px) 32vw, 80vw" className="object-contain" />
+          <Image src="/images/brand/logo.webp" alt="" fill sizes="(min-width: 1024px) 32vw, 80vw" className="object-contain" />
           <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
             <defs>
               <mask id={`spot-${id}`}>

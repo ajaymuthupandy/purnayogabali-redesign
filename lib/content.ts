@@ -24,17 +24,17 @@ export const nav = [
 export const hero = {
   title: "Ashtanga Yoga Courses",
   line: "Embark on a journey of self-discovery with our retreats, teacher trainings & online courses.",
-  image: "/images/hero/hero.avif",
+  image: "/images/hero/hero.webp",
   slides: [
-    { src: "/images/hero/hero.avif", alt: "Students laughing together during a class in the open-air shala" },
+    { src: "/images/hero/hero.webp", alt: "Students laughing together during a class in the open-air shala" },
     { src: "/images/gallery/g-dsc03982.webp", alt: "Meditation in the open shala above the rice fields", shape: "wide" },
-    { src: "/images/gallery/g-rio02801.avif", alt: "Rohil and Ewelina in a standing pose on the beach", shape: "wide" },
-    { src: "/images/gallery/g-dsc08307.avif", alt: "Group pose at a waterfall", shape: "wide" },
+    { src: "/images/gallery/g-rio02801.webp", alt: "Rohil and Ewelina in a standing pose on the beach", shape: "wide" },
+    { src: "/images/gallery/g-dsc08307.webp", alt: "Group pose at a waterfall", shape: "wide" },
   ],
   next: {
     date: "1–8 Nov 2026",
     text: "Ashtanga & personal development retreat in Tabanan",
-    image: "/images/about/practice.avif",
+    image: "/images/about/practice.webp",
   },
 };
 
@@ -42,7 +42,7 @@ export const about = {
   title: "Purna in Sanskrit means complete.",
   text: "We created Purna Yoga out of a deep call to share yoga in its complete essence, with a focus on healing at the physical, mental-emotional and spiritual levels.",
   signature: "Rohil & Ewelina",
-  image: "/images/about/lifestyle.avif",
+  image: "/images/about/lifestyle.webp",
   pillars: [
     {
       icon: "/images/icons/pillar-1.avif",
@@ -74,7 +74,7 @@ export const courses = {
     {
       label: "Retreat",
       title: "Ashtanga Yoga & Personal Development Retreat",
-      image: "/images/gallery/g-eco-guru.avif",
+      image: "/images/gallery/g-eco-guru.webp",
       facts: ["Tabanan, Bali", "8 days", "From IDR 21 mln"],
       text: "A week of Ashtanga, meditation and personal development workshops among Balinese forests, rivers and waterfalls.",
       cta: { label: "Dates & prices", href: "#dates" },
@@ -174,13 +174,13 @@ export const founders = {
     {
       name: "Rohil Jethmalani",
       from: "Co-founder, from India",
-      image: "/images/founders/rohil.avif",
+      image: "/images/founders/rohil.webp",
       text: "Learned Mysore-style Ashtanga and classical Hatha in Mysore and Rishikesh. Teaches non-dogmatically, backed by a master's in Cognitive Neuroscience.",
     },
     {
       name: "Ewelina Zabłocka Jethmalani",
       from: "Co-founder, from Poland",
-      image: "/images/founders/ewelina.avif",
+      image: "/images/founders/ewelina.webp",
       text: "Yoga teacher and holistic health coach in Ashtanga, meditation and ayurveda. Teaches across Asia, Europe and the Middle East, and writes books and online programs.",
     },
   ],
@@ -216,26 +216,26 @@ export type Photo = { src: string; alt: string; shape?: "wide" | "tall" };
 export const gallery = {
   proverb: "When the lifestyle is wrong medicine is of no use. When the lifestyle is right medicine is of no need.",
   photos: [
-    { src: "/images/gallery/g-dsc03993.avif", alt: "Students sitting in a circle in the bamboo shala", shape: "wide" },
+    { src: "/images/gallery/g-dsc03993.webp", alt: "Students sitting in a circle in the bamboo shala", shape: "wide" },
     { src: "/images/gallery/g-dsc04387.webp", alt: "Student in prayer pose among the trees", shape: "tall" },
-    { src: "/images/gallery/g-rio02801.avif", alt: "Rohil and Ewelina in a standing pose on the beach", shape: "wide" },
-    { src: "/images/gallery/g-dsc03862.avif", alt: "Dancer pose beside the pool and rice fields", shape: "tall" },
+    { src: "/images/gallery/g-rio02801.webp", alt: "Rohil and Ewelina in a standing pose on the beach", shape: "wide" },
+    { src: "/images/gallery/g-dsc03862.webp", alt: "Dancer pose beside the pool and rice fields", shape: "tall" },
     { src: "/images/gallery/g-e0d9.webp", alt: "Fresh vegetarian breakfast", shape: "wide" },
-    { src: "/images/gallery/g-dsc03947.avif", alt: "Making Balinese offerings with a local guide", shape: "wide" },
-    { src: "/images/gallery/g-dsc08307.avif", alt: "Group pose at a waterfall", shape: "wide" },
-    { src: "/images/gallery/g-0111.avif", alt: "Circle in the forest", shape: "wide" },
-    { src: "/images/gallery/g-dsc08310.avif", alt: "Group hug in the shala", shape: "wide" },
+    { src: "/images/gallery/g-dsc03947.webp", alt: "Making Balinese offerings with a local guide", shape: "wide" },
+    { src: "/images/gallery/g-dsc08307.webp", alt: "Group pose at a waterfall", shape: "wide" },
+    { src: "/images/gallery/g-0111.webp", alt: "Circle in the forest", shape: "wide" },
+    { src: "/images/gallery/g-dsc08310.webp", alt: "Group hug in the shala", shape: "wide" },
     { src: "/images/gallery/g-dsc03982.webp", alt: "Meditation in the open shala", shape: "wide" },
-    { src: "/images/gallery/g-dsc03772.avif", alt: "Temple visit with a Balinese priest", shape: "wide" },
-    { src: "/images/gallery/g-dji-0289.avif", alt: "Rice fields and volcano from above", shape: "wide" },
+    { src: "/images/gallery/g-dsc03772.webp", alt: "Temple visit with a Balinese priest", shape: "wide" },
+    { src: "/images/gallery/g-dji-0289.webp", alt: "Rice fields and volcano from above", shape: "wide" },
     { src: "/images/gallery/g-dsc08274.webp", alt: "Hands-on adjustment in a standing pose", shape: "wide" },
-    { src: "/images/gallery/g-4794.avif", alt: "Pool overlooking the rice fields", shape: "wide" },
+    { src: "/images/gallery/g-4794.webp", alt: "Pool overlooking the rice fields", shape: "wide" },
     { src: "/images/gallery/g-dsc03967.webp", alt: "Rohil sitting in the jungle", shape: "tall" },
-    { src: "/images/gallery/g-dsc08285.avif", alt: "Shared vegetarian feast", shape: "wide" },
-    { src: "/images/gallery/g-java.avif", alt: "Bungalow in the tropical garden", shape: "wide" },
+    { src: "/images/gallery/g-dsc08285.webp", alt: "Shared vegetarian feast", shape: "wide" },
+    { src: "/images/gallery/g-java.webp", alt: "Bungalow in the tropical garden", shape: "wide" },
     { src: "/images/gallery/g-1821.webp", alt: "Group at a waterfall", shape: "tall" },
-    { src: "/images/gallery/g-dsc04039.avif", alt: "Teacher training graduate with certificate", shape: "tall" },
-    { src: "/images/gallery/g-anouk-136.avif", alt: "Hut among the gardens from above", shape: "wide" },
+    { src: "/images/gallery/g-dsc04039.webp", alt: "Teacher training graduate with certificate", shape: "tall" },
+    { src: "/images/gallery/g-anouk-136.webp", alt: "Hut among the gardens from above", shape: "wide" },
   ] satisfies Photo[],
 };
 

@@ -1,6 +1,9 @@
 // Shrinks public/images for deployment without changing how the site looks:
-// JPG/PNG photos become WebP at the same pixel size (max 2560px wide), and the
-// 4501px logo master is scaled to 1600px (it is never shown larger than ~460px).
+// photos become WebP at the same pixel size (max 2560px wide), and the 4501px
+// logo master is scaled to 1600px (it is never shown larger than ~460px).
+// AVIF photos are converted too: Vercel's image optimizer passes AVIF sources
+// through unresized, while WebP sources get resized per screen like on localhost.
+// Textures and pillar icons stay AVIF because CSS uses them directly.
 // Usage: node scripts/optimize-images.mjs [--dry]
 import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -33,11 +36,11 @@ for (const file of files) {
 
   let out = file;
   let buf = src;
-  if (!KEEP.has(rel) && (ext === ".jpg" || ext === ".jpeg" || ext === ".png")) {
-    out = file.replace(/\.(jpe?g|png)$/i, ".webp");
-    buf = await sharp(src).rotate().resize({ width: 2560, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
-  } else if (rel === "brand/logo.avif" && meta.width > 1600) {
-    buf = await sharp(src).resize({ width: 1600 }).avif({ quality: 70 }).toBuffer();
+  const cssOnly = rel.startsWith("textures/") || rel.startsWith("icons/");
+  if (!KEEP.has(rel) && !cssOnly && /\.(jpe?g|png|avif)$/i.test(ext)) {
+    out = file.replace(/\.(jpe?g|png|avif)$/i, ".webp");
+    const width = rel === "brand/logo.avif" ? 1600 : 2560;
+    buf = await sharp(src).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
   }
   // Only keep a re-encoded file when it is smaller (or when the format had to change).
   if (out === file && buf.length >= src.length) buf = src;

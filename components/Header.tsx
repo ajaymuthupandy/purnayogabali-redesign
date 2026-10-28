@@ -37,7 +37,7 @@ export default function Header() {
     <header className="relative z-30 h-[var(--header-h)] px-[var(--gutter)]">
       <div className="flex h-full items-center justify-between gap-6">
         <ToTopLink className="flex shrink-0 items-center gap-3" aria-label="Purna Yoga Bali, back to top">
-          <Image src="/images/brand/logo.avif" alt="" width={62} height={62} className="size-[56px] lg:size-[62px]" preload />
+          <Image src="/images/brand/logo.webp" alt="" width={62} height={62} className="size-[56px] lg:size-[62px]" preload />
           <span className="text-[20px] leading-none tracking-[-0.01em] text-olive-deep lg:text-[22px]">Purna Yoga Bali</span>
         </ToTopLink>
 

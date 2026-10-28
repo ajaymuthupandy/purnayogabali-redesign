@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Purna Yoga Bali",
     description: "Ashtanga yoga retreats, teacher trainings and online courses in Bali.",
-    images: ["/images/hero/hero.avif"],
+    images: ["/images/hero/hero.webp"],
   },
 };
 
