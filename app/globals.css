@@ -1,26 +1,294 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --font-sans: var(--font-tenor), "Tenor Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fffdfa;
+  --color-sand: #f5ede0;
+  --color-sand-deep: #ebdfcb;
+  --color-gold: #daae72;
+  --color-gold-soft: #e9cda4;
+  --color-olive: #6f6b46;
+  --color-olive-deep: #3d3b26;
+  --color-ink: #2f2d1d;
+
+  --radius-tile: 24px;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --header-h: 84px;
+  --header-offset: 0px; /* header is not sticky */
+  --gutter: clamp(16px, 2.6vw, 44px);
+  --gap: clamp(12px, 1.3vw, 20px);
+  --section-y: clamp(12px, 1.5vw, 24px); /* each side; sections still touch */
+  --nav-size: 17px;
+  --footer-h: 190px;
+  --pad: clamp(22px, min(2.5vw, 4vh), 46px); /* inside tiles */
+
+  --fs-hero: clamp(44px, min(7.4vw, calc(22vh - 68px)), 132px);
+  --fs-h2: clamp(30px, min(3.3vw, 5.8vh), 60px);
+  --fs-h3: clamp(19px, min(1.55vw, 2.9vh), 28px);
+  --fs-body: clamp(15px, min(1.08vw, 2.05vh), 17.5px);
+  --fs-small: clamp(13.5px, min(0.95vw, 1.8vh), 15.5px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-padding-top: var(--header-offset);
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+@layer components {
+/* Secondary copy that only shows when a laptop screen has room for it. */
+@media (min-width: 1024px) and (max-height: 819px) {
+  .tall-only {
+    display: none;
+  }
+}
+
+/* Type scale: one family, contrast comes from size. */
+.t-hero {
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* Sections sit edge to edge with one padding value; the space between neighbours is two of them. */
+.section {
+  position: relative;
+  overflow: clip;
+  padding: var(--section-y) var(--gutter);
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Desktop and laptop: each section is exactly one screen. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .frame {
+    height: 100svh;
+  }
+  .frame--hero {
+    height: calc(100svh - var(--header-h));
+  }
+  .frame--last {
+    height: calc(100svh - var(--footer-h));
+  }
+  .bento {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  min-height: 0;
+  min-width: 0;
+}
+
+.pad {
+  padding: var(--pad);
+}
+
+/* The site's own paper-and-hatch texture, kept faint and behind tile content. */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--paper, url("/images/textures/paper-a.avif"));
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.paper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Photos zoom gently inside their tile on hover. */
+.zoom img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .zoom:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.hero-drift {
+  animation: hero-drift 22s ease-in-out infinite alternate;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes card-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 18px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* Buttons fill from the bottom on hover. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 350ms, transform 250ms, border-color 350ms;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--sweep, var(--color-olive-deep));
+  transform: translateY(102%);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+.btn svg {
+  transition: transform 250ms;
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  --sweep: var(--color-gold-soft);
+}
+.btn-olive {
+  background: var(--color-olive);
+  color: var(--color-cream);
+  --sweep: var(--color-olive-deep);
+}
+.btn-line {
+  border: 1px solid currentColor;
+  --sweep: var(--color-olive-deep);
+}
+.btn-line:hover {
+  border-color: var(--color-olive-deep);
+  color: var(--color-cream);
+}
+
+.nav-link {
+  font-size: var(--nav-size);
+  line-height: 1.2;
+}
+.nav-link,
+.u-line {
+  position: relative;
+}
+.nav-link::after,
+.u-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.u-line:hover::after,
+.u-line:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Original pillar icons, recoloured to the brand through a mask. */
+.icon-mask {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none;
+  }
+  .zoom img,
+  .btn,
+  .btn::before,
+  .btn svg {
+    transition: none;
+  }
 }

@@ -1,0 +1,72 @@
+{
+  "site": "purnayogabali",
+  "originalUrl": "https://www.purnayogabali.com",
+  "originalDomain": "purnayogabali.com",
+  "siteType": "single-page",
+  "industry": "yoga-retreat-and-teacher-training",
+  "autoDeploy": false,
+  "homePageLocked": false,
+  "fonts": {
+    "logoFont": "Tenor Sans",
+    "allowed": [
+      "Tenor Sans"
+    ],
+    "maxFamilies": 1
+  },
+  "colours": {
+    "brand": [
+      "#daae72",
+      "#6f6b46"
+    ],
+    "maxBrandColours": 2
+  },
+  "header": {
+    "behaviour": "non-sticky",
+    "navMinPx": 16
+  },
+  "layout": {
+    "maxSideMarginPx": 64,
+    "maxSectionPaddingPx": 96,
+    "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true,
+    "sectionsFitOneScreen": "single-page",
+    "exemptSelectors": []
+  },
+  "content": {
+    "copy": "short",
+    "allowEyebrows": false,
+    "allowNumberLabels": false
+  },
+  "motion": {
+    "scrollAnimations": "rich",
+    "allowPinnedSections": false,
+    "allowCursorEffects": false,
+    "heroVideoControls": false
+  },
+  "images": {
+    "allowGeneratedImages": false
+  },
+  "design": {
+    "primary": "#28 Bento Editorial",
+    "supporting": [],
+    "layout": [
+      "#65 Immersive Full-Screen",
+      "#66 One-Page Scrolling"
+    ],
+    "interaction": [
+      "#59 Kinetic Typography",
+      "#71 Micro-interaction-Driven",
+      "#73 Morphing UI",
+      "#72 Scroll-Triggered Animation"
+    ]
+  },
+  "notes": [
+    "Blog cards dropped: posts only exist on the original domain.",
+    "Add-to-cart links replaced by Calendly + WhatsApp.",
+    "Newsletter uses mailto until a mail provider is connected.",
+    "TTC location shown as Bali (home says Ubud, course page says near Canggu).",
+    "Phone +62 813 375 144 78 vs WhatsApp +91: only the WhatsApp link is used.",
+    "2026-10-28 user: 'looks so congested, the site should be interactive and animative' -> wider gutters/gaps, fewer tiles per section, rich scroll/hover motion (Lenis, word reveals, photo unveils, parallax, expanding course panels, draggable gallery). Still no pins or cursor effects.",
+    "2026-10-28 user: 'not just scrolling effect, make it innovative, don't add scrolling text effect, the site should tell the story just by scrolling' -> text stays still (only the hero heading animates once on load); scroll-driven story per section using clip-path curtains, circle reveal, drawn logo ring, spinning pillar icons, tree spotlight, sideways gallery drift. No pins. Scroll motion must not move tiles (the QA gate measures layout from the top), so use clip-path or transforms inside clipped tiles."
+  ]
+}

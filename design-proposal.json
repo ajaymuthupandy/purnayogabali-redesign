@@ -1,0 +1,60 @@
+{
+  "site": "purnayogabali",
+  "industry": "yoga-retreat-and-teacher-training",
+  "style": {
+    "primary": "#28 Bento Editorial",
+    "supporting": [],
+    "layout": [
+      "#65 Immersive Full-Screen"
+    ],
+    "interaction": [
+      "#18 Cinematic Scrollytelling (no pins)",
+      "#73 Morphing UI",
+      "#71 Micro-interaction-Driven"
+    ]
+  },
+  "fonts": [
+    "Tenor Sans"
+  ],
+  "palette": [
+    "#daae72",
+    "#6f6b46",
+    "#fffdfa"
+  ],
+  "hero": "split hero: oversized stacked Tenor Sans heading on cream, photo slideshow window on the right that closes into an oval as you scroll on",
+  "sections": [
+    "split hero with photo slideshow",
+    "'Purna means complete': founders photo opens from a small circle while the logo's dotted ring draws itself closed; four pillars around it with icons that spin into place",
+    "four photo panels that rise like a staircase, then take turns opening",
+    "clickable date list that drives a tabbed room price list, villa aerial below",
+    "heading + Purna Yoga tree tile with a moving spotlight on roots/trunk/branches/circle, two morphing-blob founder portraits",
+    "gold tile with circular student portrait in a turning dotted ring + swipeable quote with timed avatar row",
+    "Ayurveda proverb over a photo strip that drifts sideways with the scroll and can be dragged",
+    "contact links, gold newsletter tile, parallax photo; shares the screen with the footer",
+    "olive tile footer"
+  ],
+  "motifs": [
+    "dotted ring from the logo",
+    "morphing blob masks (from original sina-morphing)",
+    "site's own line-art pillar figures",
+    "hatched paper texture"
+  ],
+  "components": [
+    "StorySection",
+    "ScrollIn (clip-path curtains)",
+    "ScrollSpin",
+    "HeroPhoto",
+    "HeroSlides",
+    "CirclePortrait",
+    "VisionTree spotlight",
+    "Courses staircase panels",
+    "PriceTabs",
+    "MorphBlob",
+    "Stories swipe switcher",
+    "Gallery drift + drag strip",
+    "SmoothScroll (Lenis)",
+    "FooterHeight"
+  ],
+  "header": "non-sticky, logo + wordmark left, menu right, gold free-call button",
+  "footer": "single olive tile: logo, menu, social icons, copyright line"
+}
