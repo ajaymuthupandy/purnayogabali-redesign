@@ -48,3 +48,6 @@ next-env.d.ts
 /screenshots/
 /assets-original/
 *.log
+
+.vercel
+.env*
